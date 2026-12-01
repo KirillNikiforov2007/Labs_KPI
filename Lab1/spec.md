@@ -14,7 +14,7 @@
 - **Кур'єр (Courier):** FirstName, LastName, Phone, VehicleType.
 - **Замовлення (Order):** OrderDateTime, Status, TotalAmount.
 - **Позиція замовлення (OrderItem):** Quantity, UnitPrice.
-- **Платіж (Payment):** Amount, PaymentMethod, PaymentStatus, PaymentDate.
+- **Платіж (Payment):** PaymentMethod, PaymentStatus, PaymentDate.
 
 ## Зв'язки
 
@@ -36,6 +36,7 @@
 3. Кожен ресторан має власні категорії, назви можуть збігатися.
 4. Одна оплата на замовлення, невдала спроба позначається статусом.
 5. Address у Restaurant це просто текстове поле з адресою закладу, а не зв'язок із сутністю Address.
+6. Cума оплати береться з Order.TotalAmount
 
 ## Критерії прийняття
 
