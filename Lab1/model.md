@@ -54,7 +54,6 @@ erDiagram
         decimal UnitPrice
     }
     Payment {
-        decimal Amount
         string PaymentMethod
         string PaymentStatus
         datetime PaymentDate
