@@ -27,6 +27,10 @@
 - UC7. Переглянути деталі замовлення на доставку: Кур'єр
 - UC8. Підтвердити доставку замовлення: Кур'єр
 
+## Рішення
+- Статуси замовлення (Order.Status): Created, Preparing, Ready, Delivering, Delivered, Cancelled.
+- Статуси платежу (PaymentStatus): Pending, Success, Failed.
+
 ## Gherkin
 
 Feature: Оформлення замовлення
