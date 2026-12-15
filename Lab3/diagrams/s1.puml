@@ -1,0 +1,38 @@
+@startuml
+actor Customer
+participant OrderService
+participant Address
+participant Dish
+participant Order
+participant Payment
+
+Customer -> OrderService : placeOrder(customerId, addressId, cartItems)
+activate OrderService
+
+opt адреса вказана
+  OrderService -> Address : getAddress(addressId, customerId)
+  activate Address
+  Address --> OrderService : address
+  deactivate Address
+end
+
+loop для кожної страви в cartItems
+  OrderService -> Dish : getDishDetails(dishId)
+  activate Dish
+  Dish --> OrderService : price=260, isAvailable=true
+  deactivate Dish
+end
+
+OrderService -> Order : createOrder(customerId, addressId, items, total=520)
+activate Order
+Order --> OrderService : orderId, status="Created"
+deactivate Order
+
+OrderService -> Payment : processPayment(orderId, amount=520)
+activate Payment
+Payment --> OrderService : paymentStatus="Success"
+deactivate Payment
+
+OrderService --> Customer : orderCreated(orderId, status="Created", payment="Success")
+deactivate OrderService
+@enduml
