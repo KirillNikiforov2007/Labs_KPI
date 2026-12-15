@@ -15,3 +15,33 @@
 - Dish: перевірка наявності страви (IsAvailable) та її актуальної ціни (Price).
 - Order: створення замовлення (Status = Created, TotalAmount) та позицій замовлення (OrderItem: UnitPrice, Quantity).
 - Payment: проведення платежу та фіксація його статусу (Success або Failed).
+
+## Кроки сценаріїв
+
+### S1. Успішне оформлення та оплата замовлення
+1. Customer викликає placeOrder() і передає обрану адресу та кошик зі стравами.
+2. Якщо адреса вказана, OrderService перевіряє її в Address через getAddress().
+3. У циклі для кожної страви в кошику OrderService дізнається актуальну ціну та наявність у Dish через getDishDetails().
+4. OrderService створює запис в Order через createOrder() зі статусом Created, фіксує ціну страви 260 грн, кількість 2 та загальну суму 520 грн.
+5. OrderService викликає processPayment() у Payment на суму 520 грн і отримує статус Success.
+6. OrderService повертає Customer підтвердження, що замовлення створено та оплачено.
+
+### S2. Оформлення замовлення на нову адресу доставки
+1. Customer викликає placeOrderWithNewAddress(), передає нову адресу ("вул. Сонячна, 5") і кошик.
+2. Оскільки адреса нова, OrderService зберігає її в Address через saveAddress() і отримує ідентифікатор нової адреси.
+3. У циклі OrderService перевіряє страви з кошика в Dish через getDishDetails().
+4. OrderService створює замовлення на нову адресу в Order через createOrder() зі статусом Created на суму 260 грн.
+5. OrderService проводить оплату в Payment через processPayment() і отримує статус Success.
+6. OrderService повертає Customer результат оформлення з новою адресою.
+
+### S3. Відмова через недоступну страву
+1. Customer викликає placeOrder() із кошиком, де є страва "Пепероні".
+2. У циклі OrderService перевіряє страву в Dish через getDishDetails() і бачить, що IsAvailable = false.
+3. У розгалуженні, оскільки страва недоступна, OrderService зупиняє оформлення, не створює замовлення й платіж та повертає Customer повідомлення, що страва "Пепероні" недоступна.
+
+### S4. Невдала оплата при створеному замовленні
+1. Customer викликає placeOrder() для 2 порцій доступної страви "Пепероні" по 260 грн.
+2. У циклі OrderService перевіряє наявність і ціну страви в Dish через getDishDetails().
+3. OrderService створює замовлення в Order через createOrder() зі статусом Created на суму 520 грн.
+4. OrderService намагається провести оплату в Payment через processPayment(), але отримує статус Failed.
+5. У розгалуженні, оскільки оплата не пройшла, OrderService не передає замовлення ресторану і повертає Customer повідомлення про помилку оплати, залишаючи замовлення зі статусом Created.
