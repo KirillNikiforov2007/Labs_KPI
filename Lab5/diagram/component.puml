@@ -1,0 +1,52 @@
+@startuml
+skinparam componentStyle uml2
+
+package "Food Delivery System (System Boundary)" {
+  [Web/Mobile UI] as UI
+
+  interface "IOrderAPI" as IOrderAPI
+  [API Gateway] as API
+  IOrderAPI - API
+
+  interface "ICatalogQuery" as ICatalogQuery
+  [CatalogService] as Catalog
+  ICatalogQuery - Catalog
+
+  interface "IUserAddress" as IUserAddress
+  [UserService] as User
+  IUserAddress - User
+
+  [OrderService] as Order
+
+  interface "IRepository" as IRepository
+  [Data Access Layer] as DAL
+  IRepository - DAL
+
+  database "PostgreSQL Database" as DB
+}
+
+rectangle "External Services" {
+  interface "IPaymentGateway" as IPayment
+  [Payment Gateway] as Payment
+  IPayment - Payment
+
+  interface "INotification" as INotify
+  [Notification Service\n(SMS/Email)] as Notify
+  INotify - Notify
+}
+
+UI ..> IOrderAPI : required
+API ..> Order : routes to
+
+Order ..> ICatalogQuery : required
+Order ..> IUserAddress : required
+
+Order ..> IRepository : required
+Catalog ..> IRepository : required
+User ..> IRepository : required
+
+DAL --> DB : reads/writes
+
+Order ..> IPayment : required
+Order ..> INotify : required
+@enduml
