@@ -24,3 +24,11 @@
 ## Зовнішні інтеграції (поза System Boundary)
 - Payment Gateway (Payment): зовнішній платіжний шлюз, що приймає запит на оплату від OrderService і повертає статус Success або Failed.
 - Notification Service (SMS/Email): зовнішній сервіс сповіщень для відправки чеків та підтверджень замовлення клієнту.
+
+## Provided/Required інтерфейси
+- IOrderAPI: надає API Gateway, використовує Web/Mobile UI для створення замовлень.
+- ICatalogQuery: надає CatalogService, використовує OrderService для перевірки страв
+- IUserAddress: надає UserService, використовує OrderService для роботи з адресами.
+- IRepository: надає Data Access Layer, використовують сервіси для роботи з базою даних.
+- IPaymentGateway: надає Payment Gateway, використовує OrderService для проведення оплати.
+- INotification: надає Notification Service, використовує OrderService для відправки чеків і підтверджень.
