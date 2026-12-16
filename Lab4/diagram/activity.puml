@@ -1,0 +1,53 @@
+@startuml
+|Customer|
+start
+:Обрати страви та вказати адресу доставки;
+:Надіслати запит placeOrder>;
+
+|OrderService|
+:Отримати запит placeOrder<;
+
+if (Вказана нова адреса?) then (так)
+  :Зберегти нову адресу в Address;
+else (ні)
+  :Отримати збережену адресу з Address;
+endif
+
+:Перевірити доступність і ціну страв у Dish;
+
+if (Усі страви доступні?) then (ні)
+  :Надіслати повідомлення про недоступну страву>;
+  |Customer|
+  :Отримати повідомлення про недоступність<;
+  stop
+else (так)
+  |OrderService|
+  :Створити замовлення в Order (Status = Created);
+  :Надіслати запит processPayment>;
+
+  |Payment|
+  :Отримати запит processPayment<;
+  :Обробити платіж;
+  :Надіслати paymentStatus>;
+
+  |OrderService|
+  if (Оплата успішна і відповідь отримана вчасно?) then (ні)
+    :Зафіксувати платіж як Failed;
+    :Надіслати повідомлення про помилку оплати>;
+    |Customer|
+    :Отримати помилку оплати (замовлення Created)<;
+    stop
+  else (так)
+    |OrderService|
+    fork
+      :Зафіксувати платіж як Success і сформувати чек;
+    fork again
+      :Надіслати підтвердження замовлення>;
+      |Customer|
+      :Отримати підтвердження замовлення<;
+    |OrderService|
+    end fork
+    stop
+  endif
+endif
+@enduml
