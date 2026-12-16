@@ -1,5 +1,6 @@
 @startuml
 skinparam componentStyle uml2
+skinparam nodesep 50
 
 package "Food Delivery System (System Boundary)" {
   [Web/Mobile UI] as UI
